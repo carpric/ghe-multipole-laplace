@@ -1,5 +1,7 @@
 # Laplace-domain multipole method for the transient and periodic response of ground heat exchangers with groundwater flow
 
+This repository contains the implementation and verification data for the [preprint by Carlos Prieto (2026, PDF)](manuscript/Prieto-2026-Laplace-Multipoles.pdf). The manuscript is under peer review.
+
 For a prescribed groundwater velocity, the solver couples the grout multipoles to the temperature-to-flux map of the unbounded ground. Evaluation at an imaginary frequency gives the amplitude and phase of the fluid and borehole-wall temperatures under harmonic forcing. Numerical inversion gives the response to a step in heat injection, including the temperature fields in the grout and ground.
 
 ## Installation and first case
@@ -71,4 +73,8 @@ The command runs `response`, `translation`, `heat-transfer` and `parallel`. The 
 - `startup` compares the mean fluid response at dimensionless time 0.1. CN uses Crank–Nicolson throughout. BE2 replaces its first step with two backward-Euler half steps. The main FE comparisons retain CN.
 - `domain-check` extends the ground from 60 to approximately 129 borehole radii at the same near-wall resolution. The maximum changes through dimensionless time 100 are evaluated at the legs and mean wall only. Elapsed times include setup for 91 frequencies, 69 step-response times with 24 contour nodes each, and each 10,000-step FE history. The FE histories also advance the entire field.
 
-MIT license. Citation metadata are provided in [CITATION.cff](CITATION.cff).
+## Citation and license
+
+Please cite the preprint when referring to the method. [CITATION.cff](CITATION.cff) provides the citation details for the software.
+
+The [MIT license](LICENSE) applies only to the software and its documentation.
